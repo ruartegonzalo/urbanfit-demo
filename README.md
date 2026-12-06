@@ -54,3 +54,24 @@ El notebook del trabajo incluye un despliegue independiente mediante
 un CSV de casos nuevos, genera las predicciones y registra una bitácora
 por caso. El monitoreo de los 2.000 casos de producción simulada se realizó
 con ese script.
+
+### Cómo ejecutar el script
+
+El notebook [UrbanFit](pipeline/UrbanFit_Prediccion_de_abandono.ipynb)
+descarga los datos desde Kaggle. Por su tamaño, GitHub no muestra la vista previa del notebook. Descargá el archivo .ipynb y abrilo en Google Colab. En el punto 5.1 genera
+`entrada_produccion.csv` con el lote reservado para producción simulada.
+Para reproducir el ejemplo fuera de Colab, descargá ese CSV y guardalo
+dentro de `pipeline/`.
+
+
+Con Python 3.12, desde la raíz del repositorio, ejecutá estos comandos:
+
+```bash
+cd pipeline
+python -m pip install -r requirements-notebook.txt
+python predecir_lote.py --modelo urbanfit_pipeline_v1.pkl --entrada entrada_produccion.csv --salida predicciones_produccion.csv --bitacora bitacora_nueva.jsonl
+```
+
+La bitácora incluida en el repositorio, `bitacora_produccion.jsonl`,
+corresponde a la corrida evaluada en el informe. El comando de ejemplo
+escribe en `bitacora_nueva.jsonl` para conservar esa evidencia.
